@@ -100,6 +100,29 @@ const services = [
   },
 ];
 
+const edge = [
+  {
+    when: "A better AI model comes out",
+    them: "Waits for the next roadmap cycle, then a security review.",
+    us: "We test it against your calls and switch you over in days.",
+  },
+  {
+    when: "You want a change",
+    them: "A ticket, a change board, and a release window.",
+    us: "Tell us on Monday. Live that week.",
+  },
+  {
+    when: "Something sounds off",
+    them: "An account manager forwards it to support.",
+    us: "The engineer who built it listens to the call and fixes it.",
+  },
+  {
+    when: "Signing up",
+    them: "Annual contract, legal review, onboarding fee.",
+    us: "Month-to-month. Pilot in two weeks.",
+  },
+];
+
 const steps = [
   {
     num: "01",
@@ -446,8 +469,8 @@ const steps = [
           Lede
         </p>
         <p class="mt-3 text-base leading-relaxed text-neutral-300">
-          We build and deploy AI that answers your customers and books your
-          calendar — while your competitors are still wondering <em class="font-display italic text-white">if it works.</em>
+          We put state-of-the-art AI to work answering your customers and
+          booking your calendar — while bigger companies are still <em class="font-display italic text-white">scheduling the meeting.</em>
         </p>
         <p class="mt-5 font-mono text-[10px] tracking-[0.22em] text-neutral-500 uppercase">
           By the editors of Keo Labs
@@ -605,10 +628,55 @@ const steps = [
     </div>
   </section>
 
+  <section id="edge" class="border-t border-white/10 py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-16 grid items-end gap-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="mb-5 font-mono text-xs tracking-[0.2em] text-red-400 uppercase">
+            §03 · speed
+          </p>
+          <h2 class="font-display text-5xl leading-[0.95] font-medium text-white sm:text-6xl">
+            State of the art.<br />
+            <span class="italic text-neutral-500">No red tape.</span>
+          </h2>
+        </div>
+        <p class="max-w-xs text-base leading-relaxed text-neutral-400 md:text-right">
+          AI gets better every month. Big vendors take quarters to catch up.
+          We're small on purpose, so you get the newest tech first.
+        </p>
+      </div>
+
+      <div class="border-y border-white/10">
+        <div class="hidden grid-cols-[1fr_1fr_1fr] gap-6 border-b border-white/10 py-4 font-mono text-[10px] tracking-[0.22em] uppercase sm:grid">
+          <span class="text-neutral-500">When</span>
+          <span class="text-neutral-500">Big vendor</span>
+          <span class="text-red-300">Keo Labs</span>
+        </div>
+        <ul class="divide-y divide-white/10">
+          {
+            edge.map((row) => (
+              <li class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[1fr_1fr_1fr] sm:gap-6">
+                <p class="font-display text-2xl text-white">{row.when}</p>
+                <p class="text-base leading-relaxed text-neutral-500">
+                  <span class="font-mono text-[10px] tracking-[0.22em] uppercase sm:hidden">Big vendor · </span>
+                  {row.them}
+                </p>
+                <p class="text-base leading-relaxed text-neutral-200">
+                  <span class="font-mono text-[10px] tracking-[0.22em] text-red-300 uppercase sm:hidden">Keo Labs · </span>
+                  {row.us}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="border-t border-white/10 py-28">
     <div class="mx-auto max-w-6xl px-6">
       <p class="mb-5 font-mono text-xs tracking-[0.2em] text-red-400 uppercase">
-        §03 · operators
+        §04 · operators
       </p>
       <h2 class="font-display max-w-3xl text-5xl leading-[0.95] font-medium text-white sm:text-6xl">
         Operator-built.<br />
@@ -687,7 +755,11 @@ const steps = [
     <div
       class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 font-mono text-xs text-neutral-600"
     >
-      <span>© 2026 Keo Labs <a href="/privacy" class="text-[10px] text-neutral-800 hover:text-neutral-600">·privacy</a></span>
+      <span class="flex flex-wrap items-center gap-x-5">
+        <span>© 2026 Keo Labs</span>
+        <a href="/privacy" class="py-3 text-neutral-500 underline-offset-4 hover:text-neutral-300 hover:underline active:text-neutral-300">Privacy</a>
+        <a href="/terms" class="py-3 text-neutral-500 underline-offset-4 hover:text-neutral-300 hover:underline active:text-neutral-300">Terms</a>
+      </span>
       <span>Stay ahead of the curve.</span>
     </div>
   </footer>

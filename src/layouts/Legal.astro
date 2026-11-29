@@ -1,0 +1,39 @@
+---
+// Shared shell for the privacy and terms pages.
+interface Props {
+  title: string;
+  updated: string;
+}
+const { title, updated } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} — Keo Labs</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; }
+      body { max-width: 720px; margin: 2rem auto; padding: 1rem; font-family: system-ui, -apple-system, sans-serif; font-size: 1.0625rem; line-height: 1.6; background: #0b0b0f; color: #e6e6ea; }
+      h1 { font-size: 2rem; margin-bottom: 0.2rem; color: #f5f5f7; }
+      h2 { font-size: 1.2rem; margin-top: 2rem; color: #f5f5f7; }
+      .muted { color: #8a8a93; font-size: 0.9rem; }
+      a { color: #7aa8ff; }
+      a:hover, a:active { color: #a5c5ff; }
+      strong { color: #f5f5f7; }
+      nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+      nav a { display: inline-block; padding: 0.6rem 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">← Keo Labs</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <h1>{title}</h1>
+    <p class="muted">Last updated: {updated}</p>
+    <slot />
+  </body>
+</html>
