@@ -61,7 +61,11 @@ function loadDemoProfiles(): DemoProfile[] {
 }
 // The default profile goes first; the stable sort keeps the rest alphabetical.
 const DEFAULT_DEMO_SLUG = "pack-n-throw";
-const demoProfiles = loadDemoProfiles().sort(
+// Only these profiles are offered on the site. Add a slug to re-enable it.
+const ENABLED_DEMO_SLUGS = new Set(["pack-n-throw"]);
+const demoProfiles = loadDemoProfiles()
+  .filter((p) => ENABLED_DEMO_SLUGS.has(p.slug))
+  .sort(
   (a, b) =>
     Number(b.slug === DEFAULT_DEMO_SLUG) - Number(a.slug === DEFAULT_DEMO_SLUG),
 );
@@ -312,7 +316,9 @@ const steps = [
           </button>
           <a
             id="demo-open-tab"
-            href={VOICE_DEMO_URL}
+            href={demoProfiles[0]
+              ? `${VOICE_DEMO_URL}${VOICE_DEMO_URL.includes("?") ? "&" : "?"}client=${encodeURIComponent(demoProfiles[0].slug)}`
+              : VOICE_DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="font-mono text-xs text-neutral-500 underline-offset-4 hover:text-neutral-300 hover:underline"
